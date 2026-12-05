@@ -39,6 +39,8 @@ for (const t of [16, 32, 48, 180, 192, 512]) {
 // Ícone "maskable": fundo cheio e desenho com margem de segurança (Android recorta em círculo)
 const maskable = `<div style="width:512px;height:512px;background:#404040;display:grid;place-items:center">${svg.replace('<svg ', '<svg width="360" height="360" ')}</div>`;
 writeFileSync(path.join(pasta, 'icone-maskable-512.png'), await renderizar(maskable, 512, 512));
+const maskable192 = `<div style="width:192px;height:192px;background:#404040;display:grid;place-items:center">${svg.replace('<svg ', '<svg width="135" height="135" ')}</div>`;
+writeFileSync(path.join(pasta, 'icone-maskable-192.png'), await renderizar(maskable192, 192, 192));
 
 // favicon.ico com 16, 32 e 48 px (formato ICO contendo PNGs)
 const pngs = [16, 32, 48].map((t) => ({ t, dados: readFileSync(path.join(pasta, `tmp-${t}.png`)) }));

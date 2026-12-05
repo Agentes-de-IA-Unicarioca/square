@@ -234,6 +234,14 @@ uma VM da prefeitura etc.):
 - **HTTPS é obrigatório** para o PWA ser instalável e o Service Worker funcionar (exceto em `localhost`).
 - Ao publicar uma nova versão, aumente `VERSAO` em `public/sw.js` para os navegadores baixarem os arquivos novos.
 
+### Thumbnail, ícones e instalação (PWA)
+
+- **Thumbnail de compartilhamento:** `public/icones/og-image.png` (1200×630). As tags `og:image` e `twitter:image` usam o endereço **completo** do GitHub Pages, porque WhatsApp, LinkedIn e redes sociais não entendem endereços relativos. Se publicar em outro domínio, troque esse endereço em `public/index.html` e em `index.html` (raiz).
+- **Ícones:** `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icone-192.png`, `icone-512.png` e as versões `maskable` (Android). Para redesenhar, edite `favicon.svg` e rode `npm run icones`.
+- **Capturas no manifest:** `captura-larga.png` (computador) e `captura-estreita.png` (celular) aparecem na janela de instalação do Chrome. Para refazer: `npm start` e depois `node scripts/gerar-capturas.mjs`.
+- **Instalação:** o manifest, o Service Worker e os ícones passam na verificação de instalabilidade do Chrome, sem erros.
+- Para conferir a prévia do link, use o [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/) ou o [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/). O WhatsApp guarda as prévias em cache por um tempo.
+
 ### GitHub Pages (protótipo estático)
 
 O repositório já está pronto para o GitHub Pages publicando a **raiz da branch

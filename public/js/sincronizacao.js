@@ -143,10 +143,26 @@ export async function sincronizarAgora() {
   }
 }
 
+/**
+ * Descobre se existe o servidor do sistema (rota api/config respondendo JSON).
+ * No GitHub Pages não existe: os rascunhos passam a ficar só no aparelho e o
+ * indicador mostra "Salvo no aparelho" em vez de "Sincronizado".
+ */
+async function verificarServidor() {
+  try {
+    const resposta = await fetch(CONFIG.URL_CONFIG, { cache: 'no-store' });
+    const tipo = resposta.headers.get('content-type') || '';
+    servidorAceitaRascunhos = resposta.ok && tipo.includes('json');
+  } catch {
+    // Sem internet: não dá para saber agora; tentaremos de novo ao sincronizar.
+  }
+}
+
 /** Liga os "sensores" de conexão do navegador. Chamado uma vez no início. */
-export function iniciarSincronizacao() {
-  window.addEventListener('online', () => {
+export async function iniciarSincronizacao() {
+  window.addEventListener('online', async () => {
     definirStatus(STATUS.ONLINE);
+    await verificarServidor();
     sincronizarAgora();
   });
   window.addEventListener('offline', () => definirStatus(STATUS.OFFLINE));
@@ -161,5 +177,8 @@ export function iniciarSincronizacao() {
     if (navigator.onLine) sincronizarAgora();
   }, CONFIG.INTERVALO_SINCRONIZACAO_MS);
 
-  if (navigator.onLine) sincronizarAgora();
+  if (navigator.onLine) {
+    await verificarServidor();
+    sincronizarAgora();
+  }
 }

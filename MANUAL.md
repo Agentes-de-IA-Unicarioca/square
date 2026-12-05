@@ -302,7 +302,7 @@ O ETP Público foi feito para prefeituras com internet instável.
 
 Instalar faz o ETP Público abrir como um aplicativo, com ícone próprio.
 
-- **Computador (Chrome ou Edge):** clique em **“Instalar app”** no topo, quando aparecer, ou no ícone de instalação na barra de endereço.
+- **Computador (Chrome ou Edge):** clique em **“Instalar”** no topo, quando aparecer, ou no ícone de instalação na barra de endereço.
 - **Android (Chrome):** menu **⋮ → “Instalar aplicativo”** ou **“Adicionar à tela inicial”**.
 - **iPhone/iPad (Safari):** botão **Compartilhar → “Adicionar à Tela de Início”**.
 

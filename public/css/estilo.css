@@ -1241,9 +1241,17 @@ textarea {
     width: 100%;
     justify-content: space-between;
   }
+  .topo-acoes {
+    gap: 0.4rem;
+  }
   .topo-acoes .botao {
-    padding: 0.45rem 0.9rem;
+    padding: 0.45rem 0.75rem;
+    font-size: 0.88rem;
     white-space: nowrap;
+  }
+  .status {
+    font-size: 0.76rem;
+    padding: 0.3rem 0.6rem;
   }
   .rodape-lema {
     margin-left: 0;

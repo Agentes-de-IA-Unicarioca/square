@@ -15,7 +15,7 @@
  * abaixo. Assim o navegador sabe que precisa baixar a versão nova.
  */
 
-const VERSAO = 'etp-publico-v1.1.1';
+const VERSAO = 'etp-publico-v1.2.0';
 
 /** Arquivos guardados para uso offline ("app shell"). */
 const ARQUIVOS_DO_APP = [
@@ -42,7 +42,10 @@ const ARQUIVOS_DO_APP = [
   './icones/icone-192.png',
   './icones/icone-512.png',
   './icones/icone-maskable-512.png',
+  './icones/icone-maskable-192.png',
   './icones/og-image.png',
+  './icones/captura-larga.png',
+  './icones/captura-estreita.png',
 ];
 
 // 1. Instalação: guarda todos os arquivos do app.

@@ -827,7 +827,7 @@ function renderAjuda() {
       </div>
       <div class="cartao">
         <h2>Instalar no computador ou celular</h2>
-        <p>Clique em “Instalar app” no topo (quando aparecer) ou use o menu do navegador → “Instalar aplicativo” / “Adicionar à tela inicial”.</p>
+        <p>Clique em “Instalar” no topo (quando aparecer) ou use o menu do navegador → “Instalar aplicativo” / “Adicionar à tela inicial”.</p>
       </div>
     </div>
     <div class="cartao destaque-suave">
@@ -1203,7 +1203,9 @@ async function iniciar() {
   prepararInstalacao();
   registrarServiceWorker();
   atualizarProgresso();
-  navegar('inicio');
+  // Abre a tela indicada no endereço (ex.: atalho do app "index.html#biblioteca").
+  const telaDoEndereco = location.hash.replace('#', '');
+  navegar(RENDERIZADORES[telaDoEndereco] ? telaDoEndereco : 'inicio');
 }
 
 // Expõe algumas funções para testes manuais no console do navegador.
