@@ -156,7 +156,7 @@ continuar mostrando o simulador, recarregue a página com **Ctrl+Shift+R**.
 | Domínio padrão do Direct Line | `public/js/agente/DirectLineCopilot.js`, linha 25 | O servidor pode informar outro |
 | Evento de saudação | `public/js/agente/DirectLineCopilot.js`, linha 104 (`startConversation`) | Dispara o tópico “Conversation Start” |
 | Leitura da resposta do agente | `public/js/agente/AgenteCopilot.js`, função `extrairSugestao()` (linha 146) | Veja 2.6 |
-| Carregamento do modo no navegador | `public/js/app.js`, função `carregarConfiguracao()` (linha 1124) | |
+| Carregamento do modo no navegador | `public/js/app.js`, função `carregarConfiguracao()` (linha 1125) | |
 | Versão do cache offline | `public/sw.js`, linha 18 (`VERSAO`) | **Aumente** sempre que publicar mudanças |
 
 > Os números de linha valem para a versão 1.0.0. Se o arquivo mudar, procure
