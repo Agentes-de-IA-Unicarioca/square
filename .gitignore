@@ -1,0 +1,15 @@
+# Dependências e arquivos locais
+node_modules/
+.env
+.env.*
+!.env.example
+
+# Rascunhos sincronizados (dados dos usuários; não versionar)
+data/rascunhos/
+
+# Sistema operacional / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

@@ -1,0 +1,146 @@
+<!doctype html>
+<!--
+  ============================================================================
+  index.html — Página única do aplicativo ETP Público (PWA)
+  ============================================================================
+  Esta página contém a "casca" do aplicativo: cabeçalho, menu de etapas,
+  áreas de conteúdo e o painel do assistente. O conteúdo de cada tela é
+  preenchido pelo arquivo js/app.js.
+
+  Itens de PWA referenciados aqui:
+   - manifest.webmanifest (nome, cores, ícones para instalação)
+   - favicon (ícone da aba) e apple-touch-icon (ícone no iPhone/iPad)
+   - og:image (miniatura que aparece ao compartilhar o link)
+   - o Service Worker é registrado no final do js/app.js
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>ETP Público — Apoio à elaboração de Estudo Técnico Preliminar</title>
+    <meta
+      name="description"
+      content="Ferramenta pública, gratuita e neutra para apoiar equipes de prefeituras e órgãos públicos na elaboração da versão inicial do Estudo Técnico Preliminar (Lei nº 14.133/2021)."
+    />
+    <!-- Cor da barra do navegador no celular (grafite da identidade Square) -->
+    <meta name="theme-color" content="#404040" />
+
+    <!-- PWA: manifesto e ícones -->
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icones/favicon.ico" sizes="any" />
+    <link rel="icon" href="icones/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icones/apple-touch-icon.png" />
+
+    <!-- Miniatura (thumbnail) para compartilhamento em redes e aplicativos de mensagem -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="ETP Público — Estudo Técnico Preliminar sem complicação" />
+    <meta property="og:description" content="Pública, gratuita e neutra. Monte a versão inicial do seu ETP com os 13 elementos da Lei nº 14.133/2021." />
+    <meta property="og:image" content="icones/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="icones/og-image.png" />
+
+    <link rel="stylesheet" href="css/estilo.css" />
+  </head>
+  <body>
+    <!-- Atalho de acessibilidade: pula direto para o conteúdo -->
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+
+    <!-- ===================== CABEÇALHO ===================== -->
+    <header class="topo">
+      <div class="topo-marca">
+        <img src="icones/favicon.svg" alt="" width="36" height="36" />
+        <div>
+          <strong>ETP Público</strong>
+          <span>Estudo Técnico Preliminar, passo a passo</span>
+        </div>
+      </div>
+      <div class="topo-acoes">
+        <!-- Indicador de conexão: Online / Offline / Sincronizando / Sincronizado -->
+        <span id="status-conexao" class="status" role="status" aria-live="polite">
+          <span class="status-ponto"></span><span class="status-texto">Verificando…</span>
+        </span>
+        <button id="botao-instalar" class="botao botao-suave" hidden>Instalar app</button>
+        <button id="botao-assistente" class="botao botao-primario" aria-controls="painel-assistente" aria-expanded="false">
+          Assistente
+        </button>
+      </div>
+    </header>
+
+    <!-- Aviso jurídico sempre visível (exigência do projeto) -->
+    <div class="aviso-faixa" role="note">
+      <strong>Importante:</strong> a IA pode errar. O texto gerado é apenas um <em>ponto de partida</em> e deve ser revisado e validado pela
+      Administração, que é a responsável pelo ETP. Esta ferramenta é <strong>neutra</strong>: não recomenda marcas nem fornecedores.
+    </div>
+
+    <div class="estrutura">
+      <!-- ===================== MENU DE ETAPAS ===================== -->
+      <nav class="menu" aria-label="Etapas do ETP">
+        <ol id="menu-etapas">
+          <li><button data-tela="inicio" class="ativo"><span class="menu-numero">⌂</span> Início</button></li>
+          <li><button data-tela="contexto"><span class="menu-numero">1</span> Contexto</button></li>
+          <li><button data-tela="necessidade"><span class="menu-numero">2</span> Necessidade</button></li>
+          <li><button data-tela="elaborar"><span class="menu-numero">3</span> Elaborar o ETP</button></li>
+          <li><button data-tela="revisar"><span class="menu-numero">4</span> Revisar e exportar</button></li>
+        </ol>
+        <hr />
+        <ul>
+          <li><button data-tela="biblioteca"><span class="menu-numero">❖</span> Biblioteca de modelos</button></li>
+          <li><button data-tela="ajuda"><span class="menu-numero">?</span> Como usar</button></li>
+        </ul>
+        <div class="menu-progresso" id="menu-progresso" hidden>
+          <span>Progresso do ETP</span>
+          <div class="barra"><div class="barra-preenchida" id="barra-progresso"></div></div>
+          <small id="texto-progresso"></small>
+        </div>
+      </nav>
+
+      <!-- ===================== CONTEÚDO ===================== -->
+      <main id="conteudo" tabindex="-1">
+        <!-- Cada <section> é uma tela; o app mostra uma de cada vez. -->
+        <section id="tela-inicio" class="tela ativa" aria-labelledby="titulo-inicio"></section>
+        <section id="tela-contexto" class="tela" aria-labelledby="titulo-contexto"></section>
+        <section id="tela-necessidade" class="tela" aria-labelledby="titulo-necessidade"></section>
+        <section id="tela-elaborar" class="tela" aria-labelledby="titulo-elaborar"></section>
+        <section id="tela-revisar" class="tela" aria-labelledby="titulo-revisar"></section>
+        <section id="tela-biblioteca" class="tela" aria-labelledby="titulo-biblioteca"></section>
+        <section id="tela-ajuda" class="tela" aria-labelledby="titulo-ajuda"></section>
+      </main>
+
+      <!-- ===================== PAINEL DO ASSISTENTE ===================== -->
+      <aside id="painel-assistente" class="assistente" aria-label="Assistente de IA" hidden>
+        <header class="assistente-topo">
+          <div>
+            <strong>Assistente</strong>
+            <small id="nome-agente">—</small>
+          </div>
+          <button id="fechar-assistente" class="botao-icone" aria-label="Fechar assistente">✕</button>
+        </header>
+        <div id="mensagens" class="mensagens" aria-live="polite"></div>
+        <form id="form-chat" class="assistente-form">
+          <label for="campo-chat" class="visualmente-oculto">Escreva sua pergunta</label>
+          <textarea id="campo-chat" rows="2" placeholder="Escreva sua dúvida sobre o ETP…"></textarea>
+          <button type="submit" class="botao botao-primario">Enviar</button>
+        </form>
+        <p class="assistente-aviso">Respostas geradas por IA podem conter erros. Confira sempre.</p>
+      </aside>
+    </div>
+
+    <!-- Rodapé institucional (identidade Square) -->
+    <footer class="rodape">
+      <span class="rodape-quadrado" aria-hidden="true"></span>
+      <span><strong>ETP Público</strong> · uma iniciativa do ecossistema Square, desenvolvida com estudantes da UniCarioca.</span>
+      <span class="rodape-lema">Ouse saber.</span>
+    </footer>
+
+    <!-- Área de mensagens rápidas ("Rascunho salvo", etc.) -->
+    <div id="avisos" class="avisos" aria-live="polite"></div>
+
+    <!-- Área usada só na impressão / PDF -->
+    <div id="area-impressao" aria-hidden="true"></div>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

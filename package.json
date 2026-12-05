@@ -1,0 +1,17 @@
+{
+  "name": "etp-publico",
+  "version": "1.0.0",
+  "description": "PWA pública, gratuita e neutra para apoiar a elaboração do Estudo Técnico Preliminar (ETP) — Lei nº 14.133/2021. Integra-se ao Microsoft Copilot Studio via Direct Line.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node --watch server/server.js",
+    "test": "node --test tests/*.test.js",
+    "icones": "node scripts/gerar-icones.mjs"
+  }
+}
