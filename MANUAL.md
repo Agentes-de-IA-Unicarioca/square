@@ -50,7 +50,7 @@ O ETP Público é uma ferramenta **gratuita, pública e neutra** que:
 
 ## 2. Abrindo o sistema pela primeira vez
 
-1. Abra o endereço do sistema no navegador (Chrome, Edge ou Firefox). Se a sua equipe de TI instalou no próprio computador, o endereço costuma ser `http://localhost:3000`.
+1. Abra o endereço do sistema no navegador (Chrome, Edge, Firefox ou Safari, no computador ou no celular). A versão de demonstração fica em **https://agentes-de-ia-unicarioca.github.io/square/**. Se a sua equipe de TI instalou no próprio computador, o endereço costuma ser `http://localhost:3000`.
 2. Você verá a tela **Início**, com um botão escuro **“Começar um novo ETP”**.
 
 **Conhecendo a tela:**
@@ -289,6 +289,7 @@ O ETP Público foi feito para prefeituras com internet instável.
 | **Sincronizando…** | A internet voltou e o sistema está enviando suas alterações. |
 | **Sincronizado** | Tudo enviado. |
 | **Alterações pendentes** | Ainda há algo para enviar. O sistema tenta de novo sozinho. |
+| **Salvo no aparelho** | Você está na versão de demonstração (GitHub Pages), que não tem servidor. Tudo fica salvo neste computador ou celular. Use o **Backup (.json)** para levar a outro aparelho. |
 
 > **Seus rascunhos ficam salvos no navegador deste computador.** Se for trocar
 > de computador ou limpar o navegador, faça antes um **Backup (.json)** na tela
