@@ -246,7 +246,7 @@ O repositório já está pronto para o GitHub Pages publicando a **raiz da branc
 Como o Pages é **estático** (sem servidor):
 
 - o assistente usa o **simulador** `StudioCopilot` (não há onde guardar o segredo do Copilot Studio);
-- os rascunhos ficam **salvos no aparelho** (IndexedDB), e o indicador mostra “Online · salvo no aparelho”. Para levar a outro computador, use o **Backup (.json)**;
+- os rascunhos ficam **salvos no aparelho** (IndexedDB), e o indicador mostra “Salvo no aparelho”. Para levar a outro computador, use o **Backup (.json)**;
 - a fila offline continua funcionando: o que for feito sem internet é processado quando a conexão volta.
 
 Para ter sincronização com servidor e o agente real, rode o `server/server.js`

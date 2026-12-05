@@ -1104,7 +1104,7 @@ const TEXTOS_STATUS = {
   [STATUS.SINCRONIZANDO]: 'Sincronizando…',
   [STATUS.SINCRONIZADO]: 'Sincronizado',
   [STATUS.PENDENTE]: 'Alterações pendentes',
-  [STATUS.LOCAL]: 'Online · salvo no aparelho',
+  [STATUS.LOCAL]: 'Salvo no aparelho',
 };
 
 function mostrarStatus(status, detalhe) {

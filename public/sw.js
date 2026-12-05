@@ -15,7 +15,7 @@
  * abaixo. Assim o navegador sabe que precisa baixar a versão nova.
  */
 
-const VERSAO = 'etp-publico-v1.1.0';
+const VERSAO = 'etp-publico-v1.1.1';
 
 /** Arquivos guardados para uso offline ("app shell"). */
 const ARQUIVOS_DO_APP = [
