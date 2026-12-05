@@ -233,7 +233,8 @@ small {
   background: currentColor;
 }
 .status[data-status='online'],
-.status[data-status='sincronizado'] {
+.status[data-status='sincronizado'],
+.status[data-status='local'] {
   background: var(--ok-fundo);
   color: var(--ok-texto);
 }

@@ -1,0 +1,38 @@
+<!doctype html>
+<!--
+  ============================================================================
+  index.html (raiz do repositório) — Porta de entrada para o GitHub Pages
+  ============================================================================
+  O GitHub Pages publica a RAIZ do repositório. O aplicativo fica na pasta
+  public/, então esta página apenas leva o visitante até lá:
+    https://agentes-de-ia-unicarioca.github.io/square/  →  .../square/public/
+
+  Ao rodar com o servidor Node (npm start), esta página não é usada: o
+  servidor entrega a pasta public/ diretamente em http://localhost:3000/.
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ETP Público — abrindo…</title>
+    <meta name="theme-color" content="#404040" />
+    <link rel="icon" href="public/icones/favicon.svg" type="image/svg+xml" />
+    <!-- Miniatura para compartilhamento do link principal -->
+    <meta property="og:title" content="ETP Público — Estudo Técnico Preliminar sem complicação" />
+    <meta property="og:description" content="Pública, gratuita e neutra. Monte a versão inicial do seu ETP com os 13 elementos da Lei nº 14.133/2021." />
+    <meta property="og:image" content="https://agentes-de-ia-unicarioca.github.io/square/public/icones/og-image.png" />
+    <!-- Redireciona mesmo se o JavaScript estiver desligado -->
+    <meta http-equiv="refresh" content="0; url=public/" />
+    <style>
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: 'Segoe UI', system-ui, sans-serif; background: #f6f5f2; color: #404040; }
+      a { color: #404040; }
+    </style>
+    <script>
+      // Mantém parâmetros e âncoras do endereço original.
+      location.replace('public/' + location.search + location.hash);
+    </script>
+  </head>
+  <body>
+    <p>Abrindo o ETP Público… Se nada acontecer, <a href="public/">clique aqui</a>.</p>
+  </body>
+</html>

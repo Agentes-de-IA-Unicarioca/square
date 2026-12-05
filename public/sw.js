@@ -15,7 +15,7 @@
  * abaixo. Assim o navegador sabe que precisa baixar a versão nova.
  */
 
-const VERSAO = 'etp-publico-v1.0.0';
+const VERSAO = 'etp-publico-v1.1.0';
 
 /** Arquivos guardados para uso offline ("app shell"). */
 const ARQUIVOS_DO_APP = [
@@ -75,7 +75,8 @@ self.addEventListener('fetch', (evento) => {
   if (request.method !== 'GET' || url.origin !== self.location.origin) return;
 
   // APIs: rede primeiro; sem rede, resposta de erro amigável em JSON.
-  if (url.pathname.startsWith('/api/')) {
+  // (usamos includes para funcionar também em subpastas, como no GitHub Pages)
+  if (url.pathname.includes('/api/')) {
     evento.respondWith(
       fetch(request).catch(
         () =>

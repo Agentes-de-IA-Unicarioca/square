@@ -14,6 +14,9 @@ seguindo os 13 elementos do art. 18 da Lei nº 14.133/2021.
 - Exporta em **Word (.docx), PDF e Markdown**, sempre com o aviso jurídico.
 - Usa um agente do **Microsoft Copilot Studio**. Enquanto ele não estiver pronto, roda com o **simulador `StudioCopilot`**.
 
+> **Experimente agora (protótipo no GitHub Pages):** https://agentes-de-ia-unicarioca.github.io/square/
+> Funciona no computador e no celular, pode ser instalado e funciona sem internet. Nesse endereço não há servidor: o assistente roda com o simulador e os rascunhos ficam salvos no aparelho.
+>
 > **Manual de uso para o servidor público:** [MANUAL.md](MANUAL.md)
 > **Decisões de arquitetura:** [docs/ARQUITETURA.md](docs/ARQUITETURA.md)
 
@@ -149,7 +152,7 @@ continuar mostrando o simulador, recarregue a página com **Ctrl+Shift+R**.
 | Rota do token | `server/server.js`, linha 211 (`/api/directline/token`) | Limite de 30 pedidos por minuto por IP |
 | **Escolha do motor (ponto de troca)** | `public/js/agente/AgenteCopilot.js`, função `criarAgente()` (linhas 41 a 46) | `'directline'` usa o agente real; qualquer outro valor usa o simulador |
 | Modo padrão sem servidor | `public/js/config.js`, linha 30 (`MODO_AGENTE_PADRAO`) | Só vale se `/api/config` não responder |
-| Endereço do token no front-end | `public/js/config.js`, linha 33 (`URL_TOKEN`) | Mude se o backend estiver em outro domínio |
+| Endereço do token no front-end | `public/js/config.js`, `URL_TOKEN` | Mude se o backend estiver em outro domínio |
 | Domínio padrão do Direct Line | `public/js/agente/DirectLineCopilot.js`, linha 25 | O servidor pode informar outro |
 | Evento de saudação | `public/js/agente/DirectLineCopilot.js`, linha 104 (`startConversation`) | Dispara o tópico “Conversation Start” |
 | Leitura da resposta do agente | `public/js/agente/AgenteCopilot.js`, função `extrairSugestao()` (linha 146) | Veja 2.6 |
@@ -231,9 +234,28 @@ uma VM da prefeitura etc.):
 - **HTTPS é obrigatório** para o PWA ser instalável e o Service Worker funcionar (exceto em `localhost`).
 - Ao publicar uma nova versão, aumente `VERSAO` em `public/sw.js` para os navegadores baixarem os arquivos novos.
 
-Hospedagem **estática** (GitHub Pages, Netlify): publique só a pasta `public/`. O
-app funciona com o simulador e guarda rascunhos só no aparelho. Para o agente
-real, o endpoint de token precisa rodar em algum backend.
+### GitHub Pages (protótipo estático)
+
+O repositório já está pronto para o GitHub Pages publicando a **raiz da branch
+`main`** (Settings → Pages → *Deploy from a branch* → `main` / `(root)`):
+
+- `index.html` na raiz apenas redireciona para `public/`, onde está o app.
+- `.nojekyll` faz o GitHub servir os arquivos como estão.
+- Todos os caminhos são relativos, então o app, o manifest e o Service Worker funcionam na subpasta `/square/public/`.
+
+Como o Pages é **estático** (sem servidor):
+
+- o assistente usa o **simulador** `StudioCopilot` (não há onde guardar o segredo do Copilot Studio);
+- os rascunhos ficam **salvos no aparelho** (IndexedDB), e o indicador mostra “Online · salvo no aparelho”. Para levar a outro computador, use o **Backup (.json)**;
+- a fila offline continua funcionando: o que for feito sem internet é processado quando a conexão volta.
+
+Para ter sincronização com servidor e o agente real, rode o `server/server.js`
+em um serviço com Node.js. Se o front-end continuar no Pages e o backend estiver
+em outro domínio, coloque os endereços completos em `public/js/config.js`
+(`URL_TOKEN`, `URL_CONFIG`, `URL_RASCUNHOS`) e libere CORS no servidor.
+
+> Depois de publicar mudanças, aumente `VERSAO` em `public/sw.js` para os
+> navegadores baixarem a versão nova.
 
 ---
 

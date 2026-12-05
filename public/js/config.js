@@ -29,14 +29,24 @@ export const CONFIG = {
    */
   MODO_AGENTE_PADRAO: 'simulador',
 
+  /*
+   * Os endereços abaixo são RELATIVOS (sem "/" no início). Assim o app funciona
+   * tanto no servidor Node (http://localhost:3000/) quanto numa subpasta, como
+   * no GitHub Pages (https://agentes-de-ia-unicarioca.github.io/square/public/).
+   * No GitHub Pages não existe servidor: essas chamadas falham com elegância e
+   * o app segue com o simulador e com os rascunhos salvos no aparelho.
+   * Se o backend estiver em outro domínio, coloque o endereço completo,
+   * por exemplo: 'https://meu-backend.exemplo.gov.br/api/directline/token'.
+   */
+
   /** Endereço (no nosso servidor) que entrega o token temporário do Direct Line. */
-  URL_TOKEN: '/api/directline/token',
+  URL_TOKEN: 'api/directline/token',
 
   /** Endereço (no nosso servidor) que informa as configurações públicas. */
-  URL_CONFIG: '/api/config',
+  URL_CONFIG: 'api/config',
 
   /** Endereço (no nosso servidor) que recebe os rascunhos sincronizados. */
-  URL_RASCUNHOS: '/api/rascunhos',
+  URL_RASCUNHOS: 'api/rascunhos',
 
   /** Intervalo (ms) entre tentativas automáticas de sincronização. */
   INTERVALO_SINCRONIZACAO_MS: 30000,

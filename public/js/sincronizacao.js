@@ -27,6 +27,8 @@ export const STATUS = {
   SINCRONIZANDO: 'sincronizando',
   SINCRONIZADO: 'sincronizado',
   PENDENTE: 'pendente',
+  /** Sem servidor de sincronização (ex.: GitHub Pages): tudo fica no aparelho. */
+  LOCAL: 'local',
 };
 
 let statusAtual = navigator.onLine ? STATUS.ONLINE : STATUS.OFFLINE;
@@ -94,7 +96,10 @@ async function enviarRascunho(etpId) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(etp),
   });
-  if (resposta.status === 404 || resposta.status === 405 || resposta.status === 501) {
+  // Sem servidor do sistema (ex.: GitHub Pages devolve 404/405 e uma página
+  // HTML em vez de JSON). Nesse caso os rascunhos ficam só no aparelho.
+  const tipo = resposta.headers.get('content-type') || '';
+  if ([404, 405, 501, 503].includes(resposta.status) || (resposta.ok && !tipo.includes('json'))) {
     // Não há servidor do sistema (hospedagem estática): fica só no aparelho.
     servidorAceitaRascunhos = false;
     return true;
@@ -110,7 +115,7 @@ export async function sincronizarAgora() {
   if (sincronizando || !navigator.onLine) return;
   const fila = await lerFila();
   if (!fila.length) {
-    definirStatus(STATUS.SINCRONIZADO);
+    definirStatus(servidorAceitaRascunhos ? STATUS.SINCRONIZADO : STATUS.LOCAL);
     return;
   }
 
@@ -127,10 +132,9 @@ export async function sincronizarAgora() {
       await removerDaFila(item.idFila);
     }
     const restante = await lerFila();
-    definirStatus(
-      restante.length ? STATUS.PENDENTE : STATUS.SINCRONIZADO,
-      servidorAceitaRascunhos ? '' : 'Rascunhos guardados apenas neste aparelho.',
-    );
+    if (restante.length) definirStatus(STATUS.PENDENTE);
+    else if (servidorAceitaRascunhos) definirStatus(STATUS.SINCRONIZADO);
+    else definirStatus(STATUS.LOCAL, 'Este endereço não tem servidor de sincronização: os rascunhos ficam salvos neste aparelho. Use o Backup (.json) para levar a outro computador.');
   } catch (erro) {
     console.warn('[sincronizacao] falhou, tentaremos de novo', erro);
     definirStatus(STATUS.PENDENTE, 'Não foi possível sincronizar agora. Tentaremos novamente.');
